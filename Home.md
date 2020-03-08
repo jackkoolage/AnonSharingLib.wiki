@@ -134,7 +134,8 @@ Anonymous Upload Library for .NET
 
 
 # Code simple:
-```vb
+[Syntax Highlighting](https://pastebin.com/W29FBpvS)
+```vb.net
 ''set proxy and connection options
 Dim con As New AnonSharingLib.ConnectionSettings With {.CloseConnection = True, .TimeOut = TimeSpan.FromMinutes(30), .Proxy = New AnonSharingLib.ProxyConfig With {.SetProxy = True, .ProxyIP = "127.0.0.1", .ProxyPort = 8888, .ProxyUsername = "user", .ProxyPassword = "pass"}}
 
