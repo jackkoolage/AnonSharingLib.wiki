@@ -1,6 +1,12 @@
 # AnonSharingLib
 Anonymous Upload Library for .NET
 
+`Download:`[https://github.com/jackkoolage/AnonSharingLib/releases](https://github.com/jackkoolage/AnonSharingLib/releases)<br>
+`Help:`[https://github.com/jackkoolage/AnonSharingLib/wiki](https://github.com/jackkoolage/AnonSharingLib/wiki)<br>
+`NuGet:`
+[![NuGet](https://img.shields.io/nuget/v/DeQmaTech.AnonSharingLib.svg?style=flat-square&logo=nuget)](https://www.nuget.org/packages/DeQmaTech.AnonSharingLib)<br>
+
+
 # Features:
 * Assemblies for .NET 4.5.2+
 * Just one external reference (Newtonsoft.Json)
