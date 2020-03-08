@@ -107,3 +107,21 @@ Anonymous Upload Library for .NET
 * VGD
 * Rebrandly
 * TinyCC
+
+**Webpage**
+* HostHtml5Upload
+* SimpleSiloUpload
+* FileTownUpload
+* HtputUpload
+* PushbulletUpload
+
+**Tools**
+* FileSharingChecker
+* FullPageScreenCapture
+* html2pdfrocket_HTML2PDF
+* PDFaceUpload_UrlToPDF
+* PDFResizerUpload_ImgsToPDF
+* PDFShiftUploadLocal_HTML2PDF
+* PDFShiftUploadRemote_Url2PDF
+* SejdaUpload_ImgsToPDF
+* WaybackArchive
