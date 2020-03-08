@@ -125,3 +125,76 @@ Anonymous Upload Library for .NET
 * PDFShiftUploadRemote_Url2PDF
 * SejdaUpload_ImgsToPDF
 * WaybackArchive
+
+
+# Code simple:
+```vb
+''set proxy and connection options
+Dim con As New AnonSharingLib.ConnectionSettings With {.CloseConnection = True, .TimeOut = TimeSpan.FromMinutes(30), .Proxy = New AnonSharingLib.ProxyConfig With {.SetProxy = True, .ProxyIP = "127.0.0.1", .ProxyPort = 8888, .ProxyUsername = "user", .ProxyPassword = "pass"}}
+
+''set client
+Dim CLNT As AnonSharingLib.IClient = New AnonSharingLib.HClient(con)
+
+''image
+Dim imgConfig = New AnonSharingLib.ImgClient.ImageUploadConfig
+With imgConfig
+    .ImgObject = "c:\\photo.jpg"
+    .ImgObjectType = AnonSharingLib.ImgClient.ImageSentType.file
+    .FileName = "photo.jpg"
+    .ReportCls = New Progress(Of AnonSharingLib.ReportStatus)(Sub(ReportClass As AnonSharingLib.ReportStatus) Console.WriteLine(String.Format("{0} - {1}% - {2}", String.Format("{0}/{1}", (ReportClass.BytesTransferred), (ReportClass.TotalBytes)), CInt(ReportClass.ProgressPercentage), ReportClass.TextStatus)))
+    .cToken = (New Threading.CancellationTokenSource()).Token
+End With
+
+Await CLNT.Img(imgConfig).BoringHostUpload
+
+''file
+Dim fileConfig = New AnonSharingLib.FileClient.FileUploadConfig
+With fileConfig
+    .FileObject = "c:\\temp.zip"
+    .FileObjectType = AnonSharingLib.FileClient.FileSentType.file
+    .FileName = "temp.zip"
+    .ReportCls = New Progress(Of AnonSharingLib.ReportStatus)(Sub(ReportClass As AnonSharingLib.ReportStatus) Console.WriteLine(String.Format("{0} - {1}% - {2}", String.Format("{0}/{1}", (ReportClass.BytesTransferred), (ReportClass.TotalBytes)), CInt(ReportClass.ProgressPercentage), ReportClass.TextStatus)))
+    .cToken = (New Threading.CancellationTokenSource()).Token
+End With
+
+Await CLNT.File(fileConfig).AnonFilesUpload
+
+''txt
+Dim txtConfig = New AnonSharingLib.TxtClient.TextUploadConfig
+With txtConfig
+    .TextObject = "c:\\class.cs"
+    .TextObjectType = AnonSharingLib.TxtClient.TextSentType.file
+    .FileName = "class.cs"
+    .ReportCls = New Progress(Of AnonSharingLib.ReportStatus)(Sub(ReportClass As AnonSharingLib.ReportStatus) Console.WriteLine(String.Format("{0} - {1}% - {2}", String.Format("{0}/{1}", (ReportClass.BytesTransferred), (ReportClass.TotalBytes)), CInt(ReportClass.ProgressPercentage), ReportClass.TextStatus)))
+    .cToken = (New Threading.CancellationTokenSource()).Token
+End With
+
+Await CLNT.Txt(txtConfig).DumpzUpload
+
+''Webpage
+Dim htmlConfig = New AnonSharingLib.FileClient.FileUploadConfig
+With htmlConfig
+    .FileObject = "c:\\page.html"
+    .FileObjectType = AnonSharingLib.FileClient.FileSentType.file
+    .FileName = "page.html"
+    .ReportCls = New Progress(Of AnonSharingLib.ReportStatus)(Sub(ReportClass As AnonSharingLib.ReportStatus) Console.WriteLine(String.Format("{0} - {1}% - {2}", String.Format("{0}/{1}", (ReportClass.BytesTransferred), (ReportClass.TotalBytes)), CInt(ReportClass.ProgressPercentage), ReportClass.TextStatus)))
+    .cToken = (New Threading.CancellationTokenSource()).Token
+End With
+
+Await CLNT.Webpage(htmlConfig).FileTownUpload
+
+''PDF
+Dim pdfConfig = New AnonSharingLib.FileClient.FileUploadConfig With { _
+    .FileObject = "c:\\book.pdf",
+    .FileObjectType = AnonSharingLib.FileClient.FileSentType.file,
+    .FileName = "book.pdf",
+    .ReportCls = New Progress(Of AnonSharingLib.ReportStatus)(Sub(ReportClass As AnonSharingLib.ReportStatus) Console.WriteLine(String.Format("{0} - {1}% - {2}", String.Format("{0}/{1}", (ReportClass.BytesTransferred), (ReportClass.TotalBytes)), CInt(ReportClass.ProgressPercentage), ReportClass.TextStatus))),
+    .cToken = (New Threading.CancellationTokenSource()).Token}
+
+Await CLNT.Pdf(pdfConfig).DocDroidUpload
+
+''Shorten
+Await CLNT.Shorten(New Uri("https://www.youtube.com/watch")).BitLy
+
+
+```
