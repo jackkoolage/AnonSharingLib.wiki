@@ -198,3 +198,13 @@ Await CLNT.Shorten(New Uri("https://www.youtube.com/watch")).BitLy
 
 
 ```
+
+# Tests:
+[Image](https://github.com/jackkoolage/AnonSharingLib/wiki/Image)
+[File](https://github.com/jackkoolage/AnonSharingLib/wiki/FILE)
+[PDF](https://github.com/jackkoolage/AnonSharingLib/wiki/PDF)
+[Txt](https://github.com/jackkoolage/AnonSharingLib/wiki/TXT)
+[Webpage](https://github.com/jackkoolage/AnonSharingLib/wiki/Webpage)
+[Shorten](https://github.com/jackkoolage/AnonSharingLib/wiki/Shorten)
+
+
