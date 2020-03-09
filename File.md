@@ -23,7 +23,7 @@ Await CLNT.File(fileConfig).GoFileIOUpload
 Await CLNT.File(fileConfig).HostrUpload("user", "pass")
 Await CLNT.File(fileConfig).OneFichierUpload
 Await CLNT.File(fileConfig).RacatyUpload
-Await CLNT.File(fileConfig).SendFileUpload
+Await CLNT.File(fileConfig).SendFileUpload(True)
 Await CLNT.File(fileConfig).SendItUpload
 Dim ss_token = CLNT.GetTokens.SendSpace()
 Await CLNT.File(fileConfig).SendSpaceUpload("ss_tokenxxx")
